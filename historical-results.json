@@ -1,0 +1,23 @@
+{
+  "periods": 643,
+  "first_start": "1971-06-01",
+  "last_start": "2024-12-02",
+  "last_expiry": "2025-12-04",
+  "strategies": {
+    "unhedged": {
+      "rmse": 18.973840435752802,
+      "worst_5pct_mean_loss": 52.172288495885084,
+      "mean_fees": 0.0
+    },
+    "five_sessions": {
+      "rmse": 3.638383011932925,
+      "worst_5pct_mean_loss": 8.529761884589703,
+      "mean_fees": 0.17312640932472068
+    },
+    "daily": {
+      "rmse": 3.4687181572885604,
+      "worst_5pct_mean_loss": 8.554247411286644,
+      "mean_fees": 0.2621210259188001
+    }
+  }
+}

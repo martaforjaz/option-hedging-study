@@ -1,0 +1,35 @@
+{
+  "price": 9.413403383853016,
+  "delta": 0.5987063256829237,
+  "paths": 100000,
+  "seed": 20261211,
+  "quantlib": "1.44",
+  "validation": {
+    "cases": 120,
+    "max_price_error": 3.552713678800501e-14,
+    "max_delta_error": 4.440892098500626e-15
+  },
+  "strategies": {
+    "unhedged": {
+      "rmse": 14.580056760647707,
+      "mean_absolute_error": 11.136058373999573,
+      "worst_5pct_mean_loss": 43.4433969586425,
+      "mean_fees": 0.0,
+      "mean_pnl": -0.052197629844931245
+    },
+    "every_5_sessions": {
+      "rmse": 0.9787078031913119,
+      "mean_absolute_error": 0.7362669361981568,
+      "worst_5pct_mean_loss": 2.4309888700072784,
+      "mean_fees": 0.1726625432881603,
+      "mean_pnl": -0.17311852914127135
+    },
+    "daily": {
+      "rmse": 0.5516570869086515,
+      "mean_absolute_error": 0.4217662638138215,
+      "worst_5pct_mean_loss": 1.4185010543129761,
+      "mean_fees": 0.30936147067526387,
+      "mean_pnl": -0.3142537016657523
+    }
+  }
+}
