@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+native/*.bin
+native/*.nsys-rep
+native/*.sqlite
+native/risk_cpu
+native/bestcpu
+native/risk_gpu

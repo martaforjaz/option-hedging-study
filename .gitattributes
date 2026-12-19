@@ -1,0 +1,4 @@
+native/*.sh text eol=lf
+native/*.cu text eol=lf
+native/*.hpp text eol=lf
+native/results/*.jsonl text eol=lf

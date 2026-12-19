@@ -1,0 +1,129 @@
+"""Summarise raw trials with repeat and parity checks. No CUDA needed for replay."""
+
+import argparse
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from reference import STATS
+from variance import assess
+
+
+def load(root, name):
+    return [json.loads(x) for x in (root / f"{name}.jsonl").read_text().splitlines()]
+
+
+def key(row):
+    return row["engine"] + "_" + row["mode"]
+
+
+def timing(root):
+    raw = []
+    for src in ("numpy_runs", "cpu_runs", "gpu_runs"):
+        raw.extend(load(root, src))
+    groups = defaultdict(list)
+    for row in raw:
+        assert row["antithetic"] == 1
+        assert np.isfinite(row["stats"]).all() and len(row["stats"]) == 12
+        assert row["total_ms"] > 0
+        groups[row["n"], key(row)].append(row)
+    summary = {}
+    for (count, name), rows in sorted(groups.items()):
+        times = np.array([a["total_ms"] for a in rows])
+        n = len(rows)
+        assert [a["seed"] for a in rows] == list(range(50701, 50701 + n))
+        metrics = {
+            "median_ms": float(np.median(times)),
+            "min_ms": float(times.min()),
+            "max_ms": float(times.max()),
+            "repeats": n,
+            "million_paths_per_s": float(count / np.median(times) / 1000),
+        }
+        if n >= 20:
+            metrics["p95_ms"] = float(np.quantile(times, 0.95))
+        if name != "numpy_fp64":
+            metrics.update(
+                workers=rows[0]["workers"],
+                allocated_bytes=rows[0]["workspace_bytes"],
+                median_path_ms=float(np.median([a["path_ms"] for a in rows])),
+                median_summary_ms=float(np.median([a["summary_ms"] for a in rows])),
+            )
+        if name == "gpu_guarded":
+            metrics["mean_refinements"] = float(np.mean([a["refinements"] for a in rows]))
+        baseline = groups[count, "tiled_fp64"] if count <= 10_000_000 else groups[count, "gpu_fp64"]
+        anchor = np.array([a["stats"] for a in baseline[:n]])
+        stats = np.array([a["stats"] for a in rows])
+        assert anchor.shape == stats.shape
+        metrics["max_delta_vs_fp64"] = float(np.abs(stats - anchor).max())
+        if name.endswith("fp64"):
+            np.testing.assert_allclose(stats, anchor, atol=2e-8, rtol=0)
+        summary.setdefault(str(count), {})[name] = metrics
+    for count, reps in [(100_000, 21), (1_000_000, 21), (10_000_000, 5), (100_000_000, 3)]:
+        for variant in ("gpu_fp64", "gpu_fp32", "gpu_mixed", "gpu_guarded"):
+            rows = groups[count, variant]
+            assert len(rows) == reps
+            if count <= 10_000_000:
+                cpu = "tiled_" + (variant[4:] if variant != "gpu_guarded" else "mixed")
+                paired = groups[count, cpu]
+                assert len(paired) == reps
+                out = summary[str(count)][variant]
+                out["cpu_comparison"] = cpu
+                out["ratio_of_medians"] = summary[str(count)][cpu]["median_ms"] / out["median_ms"]
+    assert len(groups[1_000_000, "numpy_fp64"]) == 3
+    assert len(groups[100_000, "numpy_fp64"]) == 5 and len(groups[1_000_000, "cpu_fp64"]) == 7
+    return summary
+
+
+def tune(root):
+    choices = defaultdict(list)
+    for src in ("cpu_tuning", "gpu_tuning"):
+        for r in load(root, src):
+            assert 41000 <= r["seed"] < 41007
+            choices[key(r), r["workers"]].append(r["total_ms"])
+    by_mode = {}
+    for (k, b), v in choices.items():
+        by_mode.setdefault(k, {})[str(b)] = float(np.median(v))
+    return by_mode
+
+
+def assemble(root):
+    controls = assess(load(root, "variance"), json.loads((root / "slopes.json").read_text()))
+    acc = json.loads((root / "accuracy.json").read_text())
+    assert acc["gpu_stress"]["paths"] == 5000000
+    assert acc["gpu_stress"]["comparison"]["guarded"]["knockout_payoff_class_changes"] == 0
+    means = {}
+    for row in load(root, "gpu_runs"):
+        if row["n"] == 100_000_000 and row["mode"] == "fp64":
+            means[str(row["seed"])] = dict(zip(STATS, row["stats"]))
+    return {
+        "timing": timing(root),
+        "per_seed_100M": means,
+        "variance_study": controls,
+        "tuning_ms": tune(root),
+    }
+
+
+def verify(expected, observed):
+    if isinstance(expected, dict):
+        assert expected.keys() == observed.keys()
+        for k in expected:
+            verify(expected[k], observed[k])
+    elif isinstance(expected, (list, int, float)):
+        np.testing.assert_allclose(observed, expected, rtol=1e-8, atol=3e-9)
+    else:
+        assert expected == observed
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    summary = assemble(args.root)
+    path = args.root / "summary.json"
+    if args.verify:
+        verify(json.loads(path.read_text()), summary)
+        print("PASS: trial counts, matching seeds, accuracy, price controls and timing summaries")
+    else:
+        path.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
