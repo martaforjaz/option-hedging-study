@@ -1,0 +1,383 @@
+{
+  "paths_per_seed": 1000000,
+  "trials": [
+    {
+      "seed": 50701,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0002563099107462108,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.0002563707717015973,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0002563099107462108,
+        "replayed": 71
+      }
+    },
+    {
+      "seed": 50702,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 28.21224837672606,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 1,
+        "max_abs_gap": 28.21224837672606,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00014283341927523452,
+        "replayed": 76
+      }
+    },
+    {
+      "seed": 50703,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00013885050840656277,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00014197121431891446,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00013885050840656277,
+        "replayed": 81
+      }
+    },
+    {
+      "seed": 50704,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00021121732945772465,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00020978803367555088,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00021121732945772465,
+        "replayed": 81
+      }
+    },
+    {
+      "seed": 50705,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00023804319297759946,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.0002382334239960926,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00023804319297759946,
+        "replayed": 80
+      }
+    },
+    {
+      "seed": 50706,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00023881110347723222,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.0002388811305378269,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00023881110347723222,
+        "replayed": 92
+      }
+    },
+    {
+      "seed": 50707,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0002628368689192584,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.0002627586141530358,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0002628368689192584,
+        "replayed": 86
+      }
+    },
+    {
+      "seed": 50708,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00015199503813256854,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00015197777355524522,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00015199503813256854,
+        "replayed": 72
+      }
+    },
+    {
+      "seed": 50709,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0004395412938578147,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00043983949385584253,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0004395412938578147,
+        "replayed": 81
+      }
+    },
+    {
+      "seed": 50710,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0002522309321477678,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00025247512640902414,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0002522309321477678,
+        "replayed": 80
+      }
+    },
+    {
+      "seed": 50711,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00012797970725486607,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00012761614663325815,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00012797970725486607,
+        "replayed": 89
+      }
+    },
+    {
+      "seed": 50712,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00013067371122588156,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00012944794315217223,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00013067371122588156,
+        "replayed": 80
+      }
+    },
+    {
+      "seed": 50713,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 0.00017038145152525885,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 1,
+        "max_abs_gap": 0.00017623028243463068,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 1,
+        "max_abs_gap": 0.00017038145152525885,
+        "replayed": 66
+      }
+    },
+    {
+      "seed": 50714,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0004000980239950991,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.0004016237787425325,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0004000980239950991,
+        "replayed": 63
+      }
+    },
+    {
+      "seed": 50715,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0002234071508766533,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.0002236002520596969,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0002234071508766533,
+        "replayed": 90
+      }
+    },
+    {
+      "seed": 50716,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00013494733613939047,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00013444755445846113,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00013494733613939047,
+        "replayed": 73
+      }
+    },
+    {
+      "seed": 50717,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 42.50356584812407,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 1,
+        "max_abs_gap": 42.50356584812407,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00012359332495748276,
+        "replayed": 83
+      }
+    },
+    {
+      "seed": 50718,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00014849868089505947,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00014802729804230808,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00014849868089505947,
+        "replayed": 74
+      }
+    },
+    {
+      "seed": 50719,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 0.00019289839579528234,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 1,
+        "max_abs_gap": 0.0001937824557529666,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 1,
+        "max_abs_gap": 0.00019289839579528234,
+        "replayed": 73
+      }
+    },
+    {
+      "seed": 50720,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00012733456686930822,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 0,
+        "max_abs_gap": 0.00013246141699596592,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00012733456686930822,
+        "replayed": 77
+      }
+    },
+    {
+      "seed": 50721,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 2.497268563775418,
+        "replayed": 0
+      },
+      "fp32": {
+        "changed": 1,
+        "max_abs_gap": 2.497268563775418,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0003994555178579162,
+        "replayed": 83
+      }
+    }
+  ]
+}

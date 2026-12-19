@@ -63,10 +63,17 @@ case "${1:-}" in
         ./risk_gpu gpu "$m" 5000000 1 99041 1 128 "audit_$m.bin" > "audit_$m.jsonl"
     done
     ;;
+ followup)
+    # New seeds selected after the first 21-million-path payout audit.
+    for m in fp64 mixed compact dual; do
+        ./risk_gpu gpu "$m" 1000000 21 81571 1 128
+    done > followup.jsonl
+    ./risk_gpu gpu dual 100000000 3 50701 1 128 > dual_large.jsonl
+    ;;
  profile)
     nsys profile --trace=cuda --sample=none --cpuctxsw=none --force-overwrite=true \
         -o option_profile ./risk_gpu gpu mixed 1000000 5 41000 1 256
     nsys stats --report cuda_gpu_kern_sum --format csv option_profile.nsys-rep > trace.csv
     ;;
- *) echo "Usage: bash bench.sh build|cpu|cpu-measure|gpu|gpu-measure|audit|profile" >&2; exit 2 ;;
+ *) echo "Usage: bash bench.sh build|cpu|cpu-measure|gpu|gpu-measure|audit|followup|profile" >&2; exit 2 ;;
 esac

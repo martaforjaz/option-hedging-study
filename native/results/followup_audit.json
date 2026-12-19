@@ -1,0 +1,383 @@
+{
+  "paths_per_seed": 1000000,
+  "trials": [
+    {
+      "seed": 81571,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 8.05275257935625,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00038538212510275116,
+        "replayed": 85
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00038538212510275116,
+        "replayed": 122
+      }
+    },
+    {
+      "seed": 81572,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00011561177046814919,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00011561177046814919,
+        "replayed": 81
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00011561177046814919,
+        "replayed": 123
+      }
+    },
+    {
+      "seed": 81573,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0003869420744244678,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0003869420744244678,
+        "replayed": 63
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0003869420744244678,
+        "replayed": 109
+      }
+    },
+    {
+      "seed": 81574,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00013813078643920562,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00013813078643920562,
+        "replayed": 70
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00013813078643920562,
+        "replayed": 98
+      }
+    },
+    {
+      "seed": 81575,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 12.074192312609313,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00017836320927955285,
+        "replayed": 67
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00017836320927955285,
+        "replayed": 94
+      }
+    },
+    {
+      "seed": 81576,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0001224034527922413,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0001224034527922413,
+        "replayed": 68
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0001224034527922413,
+        "replayed": 113
+      }
+    },
+    {
+      "seed": 81577,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00021749202397103318,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00021749202397103318,
+        "replayed": 71
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00021749202397103318,
+        "replayed": 117
+      }
+    },
+    {
+      "seed": 81578,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 24.892753827739256,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0002066128002340406,
+        "replayed": 85
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0002066128002340406,
+        "replayed": 126
+      }
+    },
+    {
+      "seed": 81579,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00026520725790391,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00026520725790391,
+        "replayed": 70
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00026520725790391,
+        "replayed": 124
+      }
+    },
+    {
+      "seed": 81580,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 30.07406668229967,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00017086607901717343,
+        "replayed": 72
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00017086607901717343,
+        "replayed": 129
+      }
+    },
+    {
+      "seed": 81581,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 0.00019264106043515028,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 1,
+        "max_abs_gap": 0.00019264106043515028,
+        "replayed": 80
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00019264106043515028,
+        "replayed": 122
+      }
+    },
+    {
+      "seed": 81582,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0003117675088635252,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0003117675088635252,
+        "replayed": 80
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0003117675088635252,
+        "replayed": 114
+      }
+    },
+    {
+      "seed": 81583,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 16.49296790887233,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00029263408222313103,
+        "replayed": 76
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00029263408222313103,
+        "replayed": 119
+      }
+    },
+    {
+      "seed": 81584,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 3.74340092788022,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00015399907140078994,
+        "replayed": 90
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00015399907140078994,
+        "replayed": 134
+      }
+    },
+    {
+      "seed": 81585,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0002698931327316245,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0002698931327316245,
+        "replayed": 97
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0002698931327316245,
+        "replayed": 138
+      }
+    },
+    {
+      "seed": 81586,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00017508134519594876,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00017508134519594876,
+        "replayed": 76
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00017508134519594876,
+        "replayed": 107
+      }
+    },
+    {
+      "seed": 81587,
+      "mixed": {
+        "changed": 2,
+        "max_abs_gap": 3.846664077133086,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0002696182525383506,
+        "replayed": 94
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0002696182525383506,
+        "replayed": 136
+      }
+    },
+    {
+      "seed": 81588,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00040037611848831034,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00040037611848831034,
+        "replayed": 91
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00040037611848831034,
+        "replayed": 124
+      }
+    },
+    {
+      "seed": 81589,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.00012830682962317042,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.00012830682962317042,
+        "replayed": 74
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.00012830682962317042,
+        "replayed": 128
+      }
+    },
+    {
+      "seed": 81590,
+      "mixed": {
+        "changed": 1,
+        "max_abs_gap": 2.969322236821407,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0001403368173278352,
+        "replayed": 76
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0001403368173278352,
+        "replayed": 130
+      }
+    },
+    {
+      "seed": 81591,
+      "mixed": {
+        "changed": 0,
+        "max_abs_gap": 0.0001241744786388832,
+        "replayed": 0
+      },
+      "compact": {
+        "changed": 0,
+        "max_abs_gap": 0.0001241744786388832,
+        "replayed": 66
+      },
+      "dual": {
+        "changed": 0,
+        "max_abs_gap": 0.0001241744786388832,
+        "replayed": 98
+      }
+    }
+  ]
+}

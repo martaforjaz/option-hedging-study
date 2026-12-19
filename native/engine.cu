@@ -112,10 +112,12 @@ __global__ void run_paths(double *dest, int n, int first, U seed, bool anti, int
     int i = first + int(blockIdx.x * blockDim.x + threadIdx.x);
     if (i >= n)
         return;
-    auto low =
-        simulate<T, A>(i, n, seed, anti, *reinterpret_cast<const Schedule *>(calendar), dest);
+    T terminal = 0;
+    auto low = simulate<T, A>(i, n, seed, anti, *reinterpret_cast<const Schedule *>(calendar), dest,
+                              &terminal);
     if constexpr (guard != 0) {
-        if (fabsf(low - float(B)) < .001f) {
+        // Payout sign can also change at expiry, even with no close near B.
+        if (fabsf(low - float(B)) < .001f || (guard == 3 && fabsf(terminal - float(K)) < .001f)) {
             int k = atomicAdd(refined, 1);
             if constexpr (guard == 1)
                 replay_near_barrier(dest, i, n, seed, anti);
@@ -169,7 +171,7 @@ struct Gpu {
     Gpu(int size, int block_size, int guard)
         : n(size), block(block_size), paths(size_t(n) * fields), sorted(n), partials(groups * sums),
           guarded(guard), host(groups * sums) {
-        if (guarded == 2)
+        if (guarded >= 2)
             indices = std::make_unique<Device<int>>(n);
         Schedule cfg;
         CHECK(cudaMemcpyToSymbol(calendar, &cfg, sizeof(cfg)));
@@ -186,7 +188,7 @@ struct Gpu {
     }
     size_t workspace() const {
         return sizeof(double) * (size_t(n) * (fields + 1) + groups * sums) + scratch_size +
-               sizeof(int) * (1 + (guarded == 2 ? size_t(n) : 0));
+               sizeof(int) * (1 + (guarded >= 2 ? size_t(n) : 0));
     }
     template <class T, class A> Stats compute(U seed, bool anti, const std::string &file) {
         CHECK(cudaEventRecord(start));
@@ -199,6 +201,9 @@ struct Gpu {
             if (guarded == 1)
                 run_paths<float, double, 1>
                     <<<grid, block>>>(paths.ptr, n, base, seed, anti, count.ptr, nullptr);
+            else if (guarded == 3)
+                run_paths<float, double, 3>
+                    <<<grid, block>>>(paths.ptr, n, base, seed, anti, count.ptr, indices->ptr);
             else if (guarded == 2)
                 run_paths<float, double, 2>
                     <<<grid, block>>>(paths.ptr, n, base, seed, anti, count.ptr, indices->ptr);
@@ -206,7 +211,7 @@ struct Gpu {
                 run_paths<T, A><<<grid, block>>>(paths.ptr, n, base, seed, anti, nullptr, nullptr);
             CHECK(cudaGetLastError());
         }
-        if (guarded == 2) {
+        if (guarded >= 2) {
             refine_list<<<128, 128>>>(paths.ptr, n, seed, anti, count.ptr, indices->ptr);
             CHECK(cudaGetLastError());
         }
@@ -258,13 +263,14 @@ void run(Engine &engine, const std::string &backend, const std::string &mode, in
         const auto save = (k == 0 ? file : "");
         if (mode == "fp64")
             result = engine.template compute<double, double>(key, anti, save);
-        else if (mode == "mixed" || ((mode == "guarded" || mode == "compact") && backend == "gpu"))
+        else if (mode == "mixed" ||
+                 ((mode == "guarded" || mode == "compact" || mode == "dual") && backend == "gpu"))
             result = engine.template compute<float, double>(key, anti, save);
         else if (mode == "fp32")
             result = engine.template compute<float, float>(key, anti, save);
         else
             throw std::invalid_argument(
-                "precision must be fp64, mixed, fp32 or guarded/compact (GPU only)");
+                "precision must be fp64, mixed, fp32 or guarded/compact/dual (GPU only)");
         double total = ms(start);
         if (k < 0)
             continue;
@@ -286,7 +292,7 @@ void run(Engine &engine, const std::string &backend, const std::string &mode, in
 int main(int argc, char **argv) try {
     if (argc < 8 || argc > 9)
         throw std::invalid_argument(
-            "usage: risk cpu|tiled|gpu fp64|mixed|fp32|guarded|compact paths "
+            "usage: risk cpu|tiled|gpu fp64|mixed|fp32|guarded|compact|dual paths "
             "repetitions seed anti(0|1) workers [audit.bin]");
     Words zero = random4(0, 0, 0);
     if (zero.x != 0x6627e8d5U || zero.y != 0xe169c58dU || zero.z != 0xbc57ac4cU ||
@@ -311,7 +317,7 @@ int main(int argc, char **argv) try {
     else if (backend == "gpu") {
         if (workers != 64 && workers != 128 && workers != 256 && workers != 512)
             throw std::invalid_argument("GPU block size must be 64, 128, 256 or 512");
-        Gpu engine(n, workers, mode == "compact" ? 2 : int(mode == "guarded"));
+        Gpu engine(n, workers, mode == "dual" ? 3 : mode == "compact" ? 2 : int(mode == "guarded"));
         run(engine, backend, mode, reps, seed, anti, file, workers, engine.workspace());
     }
 #endif

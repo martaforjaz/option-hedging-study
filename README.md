@@ -1,4 +1,16 @@
-# Option pricing and delta hedging with historical bid and ask quotes
+# Option pricing and delta hedging
+
+## CUDA and C++ simulation
+
+I built a Monte Carlo risk engine that prices four options, tracks three hedging strategies and measures losses in the worst 5% of paths. On an RTX 5090, one million paths with 252 observations each took **1.78 ms in FP32**, compared with **50.51 ms** on 20 CPU threads in FP32. In FP64, the GPU took 44.27 ms versus 90.06 ms on the CPU. These medians include random draws, hedge costs and risk summaries.
+
+Precision mattered most near the barrier and strike. My mixed-precision kernel queues uncertain paths for a second pass in double precision. On **21 million new simulated paths**, this reduced the number of disagreements with FP64 about whether the barrier option paid anything **from 10 to zero**. Small differences in payout amounts remained. The dual check ran **7.14× as fast as FP64 on the same GPU** in this follow-up and scaled to 100 million paths in 502 ms in a separate test.
+
+[Explore the benchmark, accuracy checks and reproduction steps](native/README.md) · [CUDA code](native/engine.cu) · [CPU and GPU timings](native/results/summary.json)
+
+![GPU timings and variance reduction for Asian option pricing](native/results/comparison.png)
+
+## Historical bid and ask quotes
 
 How often should a short call be hedged once trading costs are included? Across 436 listed calls on the BOVA11 ETF, rebalancing every five sessions produced the lowest hedging error and expected shortfall among the four strategies tested. Its advantage over daily hedging was small and varied across years.
 

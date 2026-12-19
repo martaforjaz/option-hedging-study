@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from choose import choose
 from reference import analytics, philox, reference, summary
 from variance import barrier_quadrature
 
@@ -95,6 +96,27 @@ class NativeTests(unittest.TestCase):
         for mode in ("mixed", "fp32"):
             paths = self.invoke("tiled", 300, 7, 1, 2, mode)
             np.testing.assert_allclose(paths, ref, rtol=0, atol=0.001)
+
+    def test_select_by_median_on_pilot_only(self):
+        rows = [
+            dict(
+                workers=t,
+                engine="tiled",
+                seed=41000 + i,
+                n=1000000,
+                mode="fp64",
+                antithetic=1,
+                total_ms=200 / t if i else 10 * t,
+            )
+            for t in (8, 16, 20, 24)
+            for i in range(5)
+        ]
+        self.assertEqual(choose(rows, "cpu"), {"fp64": 24})
+        with self.assertRaises(ValueError):
+            choose(rows[:-1], "cpu")
+        rows[0]["seed"] = 50701
+        with self.assertRaises(ValueError):
+            choose(rows, "cpu")
 
     def test_invalid(self):
         for n in ("0", "201", "100000020"):

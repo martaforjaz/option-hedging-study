@@ -100,16 +100,69 @@ def tune(root):
     return by_mode
 
 
+def followup(root):
+    # Contrast replay near the barrier with replay at both discontinuities.
+    archive = json.loads((root / "followup_audit.json").read_text())
+    rows = archive["trials"]
+    seeds = list(range(81571, 81592))
+    assert archive["paths_per_seed"] == 1000000 and [r["seed"] for r in rows] == seeds
+    raw = load(root, "followup")
+    out = {}
+    for mode in ("fp64", "mixed", "compact", "dual"):
+        logged = [r for r in raw if r["mode"] == mode]
+        assert [r["seed"] for r in logged] == seeds
+        assert all(r["n"] == 1000000 and r["workers"] == 128 and r["antithetic"] for r in logged)
+        times = [r["total_ms"] for r in logged]
+        out[mode] = dict(median_ms=float(np.median(times)), p95_ms=float(np.quantile(times, 0.95)))
+        if mode == "fp64":
+            continue
+        assert [r["refinements"] for r in logged] == [r[mode]["replayed"] for r in rows]
+        out[mode].update(
+            changed=sum(r[mode]["changed"] for r in rows),
+            replayed=sum(r[mode]["replayed"] for r in rows),
+            peak=max(r[mode]["max_abs_gap"] for r in rows),
+        )
+    large = load(root, "dual_large")
+    assert [r["seed"] for r in large] == [50701, 50702, 50703]
+    assert all(r["mode"] == "dual" and r["n"] == 100000000 for r in large)
+    out["dual_100M_ms"] = float(np.median([r["total_ms"] for r in large]))
+    return out
+
+
 def assemble(root):
     controls = assess(load(root, "variance"), json.loads((root / "slopes.json").read_text()))
     acc = json.loads((root / "accuracy.json").read_text())
-    assert acc["gpu_stress"]["paths"] == 5000000
+    assert acc["paths"] == 10000 and acc["fixings"] == 252 and acc["seed"] == 123
+    for k in ("cpu", "tiled", "fp64"):
+        assert max(acc["comparison"][k]["max_absolute_error"].values()) < 1e-8
+    stress = acc["gpu_stress"]
+    assert stress["paths"] == 5000000 and stress["seed"] == 99041
+    assert stress["comparison"]["compact"] == stress["comparison"]["guarded"]
+    assert 0 < stress["comparison"]["compact"]["fp64_replays"] < stress["paths"] // 100
     assert acc["gpu_stress"]["comparison"]["guarded"]["knockout_payoff_class_changes"] == 0
     means = {}
     for row in load(root, "gpu_runs"):
         if row["n"] == 100_000_000 and row["mode"] == "fp64":
             means[str(row["seed"])] = dict(zip(STATS, row["stats"]))
+    check = json.loads((root / "payoff_audit.json").read_text())
+    assert check["paths_per_seed"] == 1000000
+    assert [r["seed"] for r in check["trials"]] == list(range(50701, 50722))
+    audit = {}
+    for k in ("fp32", "mixed", "compact"):
+        rows = [r[k] for r in check["trials"]]
+        audit[k] = dict(
+            changed=sum(r["changed"] for r in rows),
+            replayed=sum(r["replayed"] for r in rows),
+            peak=max(r["max_abs_gap"] for r in rows),
+        )
+    assert audit["compact"]["replayed"] == sum(
+        r["refinements"]
+        for r in load(root, "gpu_runs")
+        if r["n"] == 1000000 and r["mode"] == "compact"
+    )
     return {
+        "payout_check_21M": audit,
+        "independent_21M": followup(root),
         "timing": timing(root),
         "per_seed_100M": means,
         "variance_study": controls,

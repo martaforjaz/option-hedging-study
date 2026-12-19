@@ -1,0 +1,194 @@
+{
+  "paths": 10000,
+  "fixings": 252,
+  "seed": 123,
+  "quantlib": {
+    "vanilla_grid": {
+      "cases": 120,
+      "max_price_error": 3.552713678800501e-14,
+      "max_delta_error": 4.440892098500626e-15
+    },
+    "european": 9.413403383853016,
+    "geometric": 5.103063275017146,
+    "geometric_abs_error": 1.9539925233402755e-14,
+    "continuous_barrier_lower_bound": 7.740220606646414
+  },
+  "comparison": {
+    "cpu": {
+      "max_absolute_error": {
+        "european": 5.826450433232822e-13,
+        "arithmetic": 3.446132268436486e-13,
+        "geometric": 9.521272659185342e-13,
+        "down_out": 5.826450433232822e-13,
+        "naked": 5.968558980384842e-13,
+        "five": 1.7550405573274475e-12,
+        "daily": 1.9255708139098715e-12,
+        "fees_five": 6.050715484207103e-15,
+        "fees_daily": 1.1379786002407855e-14
+      },
+      "max_stat_error": 8.93951579428176e-13,
+      "knockout_payoff_class_changes": 0
+    },
+    "tiled": {
+      "max_absolute_error": {
+        "european": 5.258016244624741e-13,
+        "arithmetic": 3.4505731605349865e-13,
+        "geometric": 9.592326932761353e-13,
+        "down_out": 5.258016244624741e-13,
+        "naked": 5.471179065352771e-13,
+        "five": 1.7631451854072111e-12,
+        "daily": 1.8868240303504535e-12,
+        "fees_five": 5.9674487573602164e-15,
+        "fees_daily": 1.1213252548714081e-14
+      },
+      "max_stat_error": 8.926193117986259e-13,
+      "knockout_payoff_class_changes": 0
+    },
+    "fp64": {
+      "max_absolute_error": {
+        "european": 5.826450433232822e-13,
+        "arithmetic": 3.446132268436486e-13,
+        "geometric": 9.592326932761353e-13,
+        "down_out": 5.826450433232822e-13,
+        "naked": 5.968558980384842e-13,
+        "five": 1.7692514120426495e-12,
+        "daily": 1.9326762412674725e-12,
+        "fees_five": 6.022959908591474e-15,
+        "fees_daily": 1.1213252548714081e-14
+      },
+      "max_stat_error": 9.001688283660769e-13,
+      "knockout_payoff_class_changes": 0
+    },
+    "mixed": {
+      "max_absolute_error": {
+        "european": 7.451244351841524e-05,
+        "arithmetic": 2.53526516189595e-05,
+        "geometric": 2.3914492022214517e-05,
+        "down_out": 7.451244351841524e-05,
+        "naked": 7.67816852658143e-05,
+        "five": 2.1801327352299893e-05,
+        "daily": 2.5203073124702158e-05,
+        "fees_five": 4.427596951017687e-07,
+        "fees_daily": 7.809263575797587e-07
+      },
+      "max_stat_error": 1.9473653196655505e-06,
+      "knockout_payoff_class_changes": 0
+    },
+    "fp32": {
+      "max_absolute_error": {
+        "european": 7.282492427407306e-05,
+        "arithmetic": 9.473605830123688e-05,
+        "geometric": 3.893560504764082e-05,
+        "down_out": 7.282492427407306e-05,
+        "naked": 7.392729355615302e-05,
+        "five": 5.485329805310357e-05,
+        "daily": 0.00011806549842674485,
+        "fees_five": 4.6557709817984794e-07,
+        "fees_daily": 8.095859567180952e-07
+      },
+      "max_stat_error": 2.8030308385496028e-06,
+      "knockout_payoff_class_changes": 0
+    },
+    "guarded": {
+      "max_absolute_error": {
+        "european": 7.451244351841524e-05,
+        "arithmetic": 2.53526516189595e-05,
+        "geometric": 2.3914492022214517e-05,
+        "down_out": 7.451244351841524e-05,
+        "naked": 7.67816852658143e-05,
+        "five": 2.1801327352299893e-05,
+        "daily": 2.5203073124702158e-05,
+        "fees_five": 4.427596951017687e-07,
+        "fees_daily": 7.809263575797587e-07
+      },
+      "max_stat_error": 1.9473653196655505e-06,
+      "knockout_payoff_class_changes": 0
+    },
+    "compact": {
+      "max_absolute_error": {
+        "european": 7.451244351841524e-05,
+        "arithmetic": 2.53526516189595e-05,
+        "geometric": 2.3914492022214517e-05,
+        "down_out": 7.451244351841524e-05,
+        "naked": 7.67816852658143e-05,
+        "five": 2.1801327352299893e-05,
+        "daily": 2.5203073124702158e-05,
+        "fees_five": 4.427596951017687e-07,
+        "fees_daily": 7.809263575797587e-07
+      },
+      "max_stat_error": 1.9473653196655505e-06,
+      "knockout_payoff_class_changes": 0
+    }
+  },
+  "gpu_stress": {
+    "paths": 5000000,
+    "seed": 99041,
+    "reference": "fp64",
+    "comparison": {
+      "fp32": {
+        "fp64_replays": 0,
+        "max_absolute_error": {
+          "european": 0.0005060788121156179,
+          "arithmetic": 0.00022921839074330208,
+          "geometric": 0.00024361449802157153,
+          "down_out": 0.0005060788121156179,
+          "naked": 0.0005229516919769139,
+          "five": 7.765743235665923e-05,
+          "daily": 0.00015958657486425665,
+          "fees_five": 3.915533691889461e-06,
+          "fees_daily": 5.976820328601473e-06
+        },
+        "max_stat_error": 2.4667047000548337e-06,
+        "knockout_payoff_class_changes": 0
+      },
+      "mixed": {
+        "fp64_replays": 0,
+        "max_absolute_error": {
+          "european": 0.0005079711227438111,
+          "arithmetic": 0.00025026936397454236,
+          "geometric": 0.0002488691957509559,
+          "down_out": 0.0005079711227438111,
+          "naked": 0.0005234411465551148,
+          "five": 6.10540339649468e-05,
+          "daily": 4.6490001802457215e-05,
+          "fees_five": 3.917972501932265e-06,
+          "fees_daily": 5.851175855997592e-06
+        },
+        "max_stat_error": 1.7208728024797892e-06,
+        "knockout_payoff_class_changes": 0
+      },
+      "guarded": {
+        "fp64_replays": 376,
+        "max_absolute_error": {
+          "european": 0.0005079711227438111,
+          "arithmetic": 0.00025026936397454236,
+          "geometric": 0.0002488691957509559,
+          "down_out": 0.0005079711227438111,
+          "naked": 0.0005234411465551148,
+          "five": 6.10540339649468e-05,
+          "daily": 4.6490001802457215e-05,
+          "fees_five": 3.917972501932265e-06,
+          "fees_daily": 5.851175855997592e-06
+        },
+        "max_stat_error": 1.7206236009315035e-06,
+        "knockout_payoff_class_changes": 0
+      },
+      "compact": {
+        "fp64_replays": 376,
+        "max_absolute_error": {
+          "european": 0.0005079711227438111,
+          "arithmetic": 0.00025026936397454236,
+          "geometric": 0.0002488691957509559,
+          "down_out": 0.0005079711227438111,
+          "naked": 0.0005234411465551148,
+          "five": 6.10540339649468e-05,
+          "daily": 4.6490001802457215e-05,
+          "fees_five": 3.917972501932265e-06,
+          "fees_daily": 5.851175855997592e-06
+        },
+        "max_stat_error": 1.7206236009315035e-06,
+        "knockout_payoff_class_changes": 0
+      }
+    }
+  }
+}

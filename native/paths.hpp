@@ -111,7 +111,8 @@ template <class T, class A> struct Hedge {
 // T controls stochastic evolution and option delta. A controls summation.
 // Store one column per statistic for contiguous writes from neighboring lanes.
 template <class T, class A>
-HD T simulate(int i, int n, U seed, bool anti, const Schedule &schedule, double *out) {
+HD T simulate(int i, int n, U seed, bool anti, const Schedule &schedule, double *out,
+              T *terminal = nullptr) {
     U id = anti ? U(i) / 2 : U(i);
     T scale = T(vol / 15.8745078663875435); // sqrt(252)
     if (anti && (i & 1))
@@ -155,6 +156,8 @@ HD T simulate(int i, int n, U seed, bool anti, const Schedule &schedule, double 
     out[6 * n + i] = daily.cash / df - payoff;
     out[7 * n + i] = weekly.fees;
     out[8 * n + i] = daily.fees;
+    if (terminal)
+        *terminal = spot;
     return low;
 }
 } // namespace mc
