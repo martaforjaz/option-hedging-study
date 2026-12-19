@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+from choose import choose
 from reference import STATS
 from variance import assess
 
@@ -28,6 +29,7 @@ def timing(root):
         assert np.isfinite(row["stats"]).all() and len(row["stats"]) == 12
         assert row["total_ms"] > 0
         groups[row["n"], key(row)].append(row)
+    selected = {k: choose(load(root, k + "_tuning"), k) for k in ("cpu", "gpu")}
     summary = {}
     for (count, name), rows in sorted(groups.items()):
         times = np.array([a["total_ms"] for a in rows])
@@ -43,13 +45,19 @@ def timing(root):
         if n >= 20:
             metrics["p95_ms"] = float(np.quantile(times, 0.95))
         if name != "numpy_fp64":
+            expected = (
+                selected["gpu"][rows[0]["mode"]]
+                if name.startswith("gpu_")
+                else selected["cpu"]["fp64"]
+            )
+            assert all(row["workers"] == expected for row in rows)
             metrics.update(
                 workers=rows[0]["workers"],
                 allocated_bytes=rows[0]["workspace_bytes"],
                 median_path_ms=float(np.median([a["path_ms"] for a in rows])),
                 median_summary_ms=float(np.median([a["summary_ms"] for a in rows])),
             )
-        if name == "gpu_guarded":
+        if name in ("gpu_guarded", "gpu_compact"):
             metrics["mean_refinements"] = float(np.mean([a["refinements"] for a in rows]))
         baseline = groups[count, "tiled_fp64"] if count <= 10_000_000 else groups[count, "gpu_fp64"]
         anchor = np.array([a["stats"] for a in baseline[:n]])
@@ -60,16 +68,21 @@ def timing(root):
             np.testing.assert_allclose(stats, anchor, atol=2e-8, rtol=0)
         summary.setdefault(str(count), {})[name] = metrics
     for count, reps in [(100_000, 21), (1_000_000, 21), (10_000_000, 5), (100_000_000, 3)]:
-        for variant in ("gpu_fp64", "gpu_fp32", "gpu_mixed", "gpu_guarded"):
+        for variant in ("gpu_fp64", "gpu_fp32", "gpu_mixed", "gpu_guarded", "gpu_compact"):
             rows = groups[count, variant]
             assert len(rows) == reps
             if count <= 10_000_000:
-                cpu = "tiled_" + (variant[4:] if variant != "gpu_guarded" else "mixed")
+                cpu = "tiled_" + (
+                    variant[4:] if variant not in ("gpu_guarded", "gpu_compact") else "mixed"
+                )
                 paired = groups[count, cpu]
                 assert len(paired) == reps
                 out = summary[str(count)][variant]
                 out["cpu_comparison"] = cpu
                 out["ratio_of_medians"] = summary[str(count)][cpu]["median_ms"] / out["median_ms"]
+        for a, b in zip(groups[count, "gpu_guarded"], groups[count, "gpu_compact"]):
+            assert a["refinements"] == b["refinements"]
+            np.testing.assert_allclose(a["stats"], b["stats"], rtol=0, atol=1e-10)
     assert len(groups[1_000_000, "numpy_fp64"]) == 3
     assert len(groups[100_000, "numpy_fp64"]) == 5 and len(groups[1_000_000, "cpu_fp64"]) == 7
     return summary

@@ -10,7 +10,15 @@ from reference import COLUMNS, check_dump, summary
 
 def audit(root):
     result = check_dump(root)
-    assert set(result["comparison"]) == {"cpu", "tiled", "fp64", "mixed", "fp32", "guarded"}
+    assert set(result["comparison"]) == {
+        "cpu",
+        "tiled",
+        "fp64",
+        "mixed",
+        "fp32",
+        "guarded",
+        "compact",
+    }
     n = 5_000_000
 
     def read(mode):
@@ -22,7 +30,7 @@ def audit(root):
 
     truth, dp = read("fp64")
     large = {}
-    for mode in ("fp32", "mixed", "guarded"):
+    for mode in ("fp32", "mixed", "guarded", "compact"):
         log, v = read(mode)
         err = np.abs(np.asarray(log["stats"]) - truth["stats"])
         changed = int(np.count_nonzero((v[3] > 0) != (dp[3] > 0)))
@@ -34,8 +42,9 @@ def audit(root):
             "max_stat_error": float(err.max()),
             "knockout_payoff_class_changes": changed,
         }
-        if mode == "guarded":
+        if mode in ("guarded", "compact"):
             assert changed == 0 and 0 < log["refinements"] < n // 100
+    assert large["compact"] == large["guarded"]
     result["gpu_stress"] = {"paths": n, "seed": 99041, "reference": "fp64", "comparison": large}
     return result
 

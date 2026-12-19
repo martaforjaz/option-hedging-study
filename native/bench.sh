@@ -28,13 +28,13 @@ case "${1:-}" in
     ./risk_cpu cpu fp64 1000000 7 50701 1 "$workers" >> cpu_runs.jsonl
     ;;
  gpu)
-    for m in fp64 mixed fp32 guarded; do
+    for m in fp64 mixed fp32 guarded compact; do
         ./risk_gpu gpu "$m" 10000 1 123 1 128 "$m.bin" > "$m.jsonl"
     done
     for anti in 0 1; do
         ./risk_gpu gpu fp64 100000 64 73300 "$anti" 128
     done > variance.jsonl
-    for m in fp64 mixed fp32 guarded; do
+    for m in fp64 mixed fp32 guarded compact; do
         for b in 64 128 256 512; do
             ./risk_gpu gpu "$m" 1000000 7 41000 1 "$b"
         done
@@ -45,11 +45,12 @@ case "${1:-}" in
         repeats=21
         if [[ "$n" == 10000000 ]]; then repeats=5; fi
         if [[ "$n" == 100000000 ]]; then repeats=3; fi
-        for m in fp64 mixed fp32 guarded; do
+        for m in fp64 mixed fp32 guarded compact; do
             case "$m" in
                fp64) block=${BLOCK_FP64:-128} ;;
                mixed) block=${BLOCK_MIXED:-256} ;;
                fp32) block=${BLOCK_FP32:-256} ;;
+               compact) block=${BLOCK_COMPACT:-128} ;;
                guarded) block=${BLOCK_GUARDED:-128} ;;
             esac
             ./risk_gpu gpu "$m" "$n" "$repeats" 50701 1 "$block"
@@ -58,7 +59,7 @@ case "${1:-}" in
     ;;
  audit)
     # Datasets too large to commit. Never time these debug dumps.
-    for m in fp64 mixed guarded fp32; do
+    for m in fp64 mixed guarded compact fp32; do
         ./risk_gpu gpu "$m" 5000000 1 99041 1 128 "audit_$m.bin" > "audit_$m.jsonl"
     done
     ;;

@@ -164,7 +164,7 @@ def check_dump(folder, n=10000, seed=123):
     )
     baseline = reference(n, seed)
     results = {}
-    for name in ("cpu", "tiled", "fp64", "mixed", "fp32", "guarded"):
+    for name in ("cpu", "tiled", "fp64", "mixed", "fp32", "guarded", "compact"):
         path = folder / (name + ".bin")
         if not path.exists():
             if name == "cpu":
